@@ -65,12 +65,12 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'token', 'aToken', 'bToken'],
 }));
 
-// Hindi Comment: Morgan HTTP logger ko Winston ke stream adapter ke sath connect kiya
+//  Morgan HTTP logger ko Winston ke stream adapter ke sath connect kiya
 app.use(morgan(':method :url :status :res[content-length] - :response-time ms', { stream: logger.stream }));
 
 app.use(express.json());
 
-// Hindi Comment: Sabhi API routes pe standard rate limiter apply kiya DoS attack prevention ke liye
+// Sabhi API routes pe standard rate limiter apply kiya DoS attack prevention ke liye
 app.use('/api', generalLimiter);
 
 // Socket.io instance create kiya CORS allowed properties ke sath
@@ -142,10 +142,10 @@ app.get('/', (req, res) => {
   res.send('Api is Working Fine!');
 });
 
-// Hindi Comment: Centralized error handling middleware ko sabhi routes ke baad mount kiya
+//  Centralized error handling middleware ko sabhi routes ke baad mount kiya
 app.use(errorHandler);
 
-// Hindi Comment: Non-test mode me hi server port listen karega taaki Jest tests ke sath port conflict na ho
+//  Non-test mode me hi server port listen karega taaki Jest tests ke sath port conflict na ho
 if (process.env.NODE_ENV !== 'test') {
   server.listen(port, () => {
     logger.info(`Server is running successfully on PORT: ${port}`);
