@@ -28,7 +28,7 @@ if (process.env.NODE_ENV !== 'test') {
   connectCloudinary();
 }
 
-// Hindi Comment: Helmet security headers configure kiya (XSS protection, MIME sniffing prevention, frameguard)
+//Helmet security headers configure kiya (XSS protection, MIME sniffing prevention, frameguard)
 // crossOriginResourcePolicy: false rakha taaki Cloudinary aur external assets smoothly render hon
 app.use(helmet({
   crossOriginResourcePolicy: false,

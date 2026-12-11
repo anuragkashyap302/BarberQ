@@ -49,7 +49,7 @@ const fileFormat = winston.format.combine(
   winston.format.json()
 );
 
-// Hindi Comment: Serverless platforms (jaise Vercel/AWS Lambda) read-only filesystem use karte hain.
+// Serverless platforms (jaise Vercel/AWS Lambda) read-only filesystem use karte hain.
 // Isliye production/serverless me standard Console logging use karenge jo cloud logs dashboard me directly stream hoti hai.
 const isVercel = process.env.VERCEL === '1' || process.env.AWS_LAMBDA_FUNCTION_NAME !== undefined;
 const isProd = process.env.NODE_ENV === 'production';
